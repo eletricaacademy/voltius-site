@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano 2026 - O Mapa de Oportunidades e Serviços</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dourado-principal: #D4AF37;
+            --dourado-escuro: #B8860B;
+            --dourado-claro: #FFD700;
+            --preto: #0F172A;
+            --cinza: #64748B;
+            --cinza-claro: #F1F5F9;
+            --branco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--preto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--preto) 0%, var(--dourado-escuro) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo {
+            width: 540px;
+            max-width: 90%;
+            height: auto;
+            margin-bottom: 2rem;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            color: var(--branco);
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--dourado-principal);
+            color: var(--preto);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+            background: var(--dourado-claro);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--branco);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--preto);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--dourado-principal);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--cinza);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Intro Section */
+        .intro {
+            background: var(--cinza-claro);
+        }
+
+        .etapas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .etapa-card {
+            background: var(--branco);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .etapa-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dourado-principal), var(--dourado-claro));
+        }
+
+        .etapa-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .etapa-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-escuro));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--branco);
+            margin-bottom: 1.5rem;
+        }
+
+        .etapa-card h3 {
+            font-size: 1.5rem;
+            color: var(--preto);
+            margin-bottom: 1rem;
+        }
+
+        .etapa-card p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--branco);
+            border: 2px solid var(--cinza-claro);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: var(--dourado-principal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-claro));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--branco);
+        }
+
+        .service-card h4 {
+            font-size: 1.3rem;
+            color: var(--preto);
+            margin-bottom: 0.8rem;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dourado-principal);
+            margin-bottom: 1rem;
+        }
+
+        .service-description {
+            color: var(--cinza);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .service-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--cinza-claro);
+            font-size: 0.85rem;
+        }
+
+        .service-details p {
+            margin: 0.4rem 0;
+            color: var(--cinza);
+        }
+
+        .service-details strong {
+            color: var(--preto);
+            font-weight: 600;
+        }
+
+        /* Upsell Section */
+        .upsell {
+            background: linear-gradient(135deg, var(--preto) 0%, #1E293B 100%);
+            color: var(--branco);
+        }
+
+        .upsell .section-title h2,
+        .upsell .section-title p {
+            color: var(--branco);
+        }
+
+        .pacotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pacote-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .pacote-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--dourado-principal);
+            transform: scale(1.03);
+        }
+
+        .pacote-tag {
+            display: inline-block;
+            background: var(--dourado-principal);
+            color: var(--preto);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .pacote-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pacote-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dourado-claro);
+            margin-bottom: 1.5rem;
+        }
+
+        .pacote-features {
+            list-style: none;
+        }
+
+        .pacote-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .pacote-features li::before {
+            content: '✓';
+            color: var(--dourado-principal);
+            font-weight: 700;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Recorrência */
+        .recorrencia {
+            background: var(--cinza-claro);
+        }
+
+        /* Fluxos */
+        .fluxo-container {
+            margin-top: 3rem;
+        }
+
+        .fluxo-item {
+            background: var(--branco);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .fluxo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dourado-escuro);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .fluxo-title::before {
+            content: '';
+            width: 8px;
+            height: 40px;
+            background: var(--dourado-principal);
+            margin-right: 1rem;
+            border-radius: 4px;
+        }
+
+        .fluxo-steps {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .fluxo-step {
+            flex: 1;
+            min-width: 200px;
+            padding: 1.5rem;
+            background: var(--cinza-claro);
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+        }
+
+        .fluxo-step-label {
+            font-size: 0.85rem;
+            color: var(--cinza);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .fluxo-step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--preto);
+            margin-bottom: 0.8rem;
+        }
+
+        .fluxo-step-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dourado-principal);
+        }
+
+        .fluxo-arrow {
+            color: var(--dourado-principal);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* Footer/Observações */
+        .observacoes {
+            background: var(--preto);
+            color: var(--branco);
+            padding: 4rem 0;
+        }
+
+        .obs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .obs-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .obs-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--dourado-principal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .obs-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--branco);
+        }
+
+        .obs-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dourado-claro);
+        }
+
+        .obs-content p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .fluxo-steps {
+                flex-direction: column;
+            }
+
+            .fluxo-arrow {
+                transform: rotate(90deg);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Modal de Personalização */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        /* Loading Popup */
+        .loading-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .loading-popup.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: var(--branco);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 500px;
+            animation: scaleIn 0.4s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .loading-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            border: 4px solid var(--cinza-claro);
+            border-top: 4px solid var(--dourado-principal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-content h3 {
+            font-size: 1.8rem;
+            color: var(--preto);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .loading-content p {
+            color: var(--cinza);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .loading-progress {
+            width: 100%;
+            height: 6px;
+            background: var(--cinza-claro);
+            border-radius: 10px;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--dourado-principal), var(--dourado-claro));
+            border-radius: 10px;
+            animation: progress 5s ease-out forwards;
+        }
+
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .modal-content {
+            background: var(--branco);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--cinza);
+            transition: color 0.3s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--preto);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--preto);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .modal-subtitle {
+            color: var(--cinza);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--preto);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--cinza-claro);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--dourado-principal);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid var(--cinza-claro);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            border-color: var(--dourado-principal);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.75rem;
+            cursor: pointer;
+            accent-color: var(--dourado-principal);
+        }
+
+        .radio-option.selected {
+            border-color: var(--dourado-principal);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-escuro));
+            color: var(--branco);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Badge de Recomendação */
+        .recommended-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--dourado-principal), var(--dourado-claro));
+            color: var(--preto);
+            padding: 0.4rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card.not-recommended,
+        .pacote-card.not-recommended,
+        .fluxo-item.not-recommended {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .service-card.recommended,
+        .pacote-card.recommended,
+        .fluxo-item.recommended {
+            border: 2px solid var(--dourado-principal);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .fluxo-item.recommended {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Seção de Mensagem Personalizada */
+        .personalized-message {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(184, 134, 11, 0.05));
+            border-left: 5px solid var(--dourado-principal);
+            padding: 3rem;
+            border-radius: 16px;
+            margin-bottom: 4rem;
+            display: none;
+        }
+
+        .personalized-message.active {
+            display: block;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .personalized-message h3 {
+            font-size: 1.8rem;
+            color: var(--dourado-escuro);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .personalized-message .message-content {
+            color: var(--preto);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .personalized-message .message-content p {
+            margin-bottom: 1rem;
+        }
+
+        .personalized-message .message-content strong {
+            color: var(--dourado-escuro);
+            font-weight: 700;
+        }
+
+        .reset-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.875rem 2rem;
+            background: var(--cinza-claro);
+            color: var(--preto);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-button:hover {
+            background: var(--cinza);
+            color: var(--branco);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-buttons .reset-button {
+            margin-top: 0;
+        }
+
+        .print-button {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: var(--dourado-principal);
+            color: var(--preto);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .print-button:hover {
+            background: var(--dourado-claro);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ========================================
+           CSS DE IMPRESSÃO / PDF
+           ======================================== */
+        @media print {
+            /* Reset e configurações básicas */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                font-size: 11px !important;
+                overflow: visible !important;
+            }
+
+            /* Ocultar elementos não necessários na impressão */
+            .hero,
+            .scroll-indicator,
+            .cta-button,
+            .cta-secondary,
+            #btnPersonalizar,
+            .action-buttons,
+            .modal,
+            .loading-popup,
+            .intro {
+                display: none !important;
+            }
+
+            /* Mostrar todas as seções */
+            section {
+                display: block !important;
+                padding: 0.8rem 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: visible !important;
+            }
+
+            /* Cabeçalho de impressão */
+            .personalized-message {
+                display: block !important;
+                background: #f8f9fa !important;
+                border: 2px solid #D4AF37 !important;
+                margin-bottom: 0.5rem !important;
+                padding: 1rem !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .personalized-message h3 {
+                color: #B8860B !important;
+                font-size: 1.3rem !important;
+                margin-bottom: 0.8rem !important;
+            }
+
+            .personalized-message .message-content {
+                font-size: 0.85rem !important;
+                line-height: 1.4 !important;
+            }
+
+            .personalized-message .message-content ul,
+            .personalized-message .message-content ol {
+                padding-left: 1.2rem !important;
+                margin: 0.5rem 0 !important;
+            }
+
+            .personalized-message .message-content li {
+                margin-bottom: 0.3rem !important;
+            }
+
+            /* Títulos de seção */
+            .section-title {
+                margin-bottom: 1rem !important;
+                text-align: center !important;
+            }
+
+            .section-title h2 {
+                font-size: 1.2rem !important;
+                color: #000 !important;
+                margin-bottom: 0.3rem !important;
+            }
+
+            .section-title h2::after {
+                display: none !important;
+            }
+
+            .section-title p {
+                font-size: 0.85rem !important;
+                margin: 0 !important;
+            }
+
+            /* Container */
+            .container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 5mm !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Grid de serviços - 2 colunas para caber melhor */
+            .services-grid,
+            .pacotes-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            /* Cards de serviço */
+            .service-card,
+            .pacote-card {
+                background: #fff !important;
+                border: 1px solid #ddd !important;
+                padding: 0.6rem !important;
+                page-break-inside: avoid;
+                opacity: 1 !important;
+                transform: none !important;
+                border-radius: 8px !important;
+                box-sizing: border-box !important;
+            }
+
+            .service-card h4,
+            .pacote-card h4 {
+                font-size: 0.9rem !important;
+                margin-bottom: 0.3rem !important;
+            }
+
+            .service-card.not-recommended,
+            .pacote-card.not-recommended {
+                opacity: 0.4 !important;
+                background: #f5f5f5 !important;
+            }
+
+            .service-card.recommended,
+            .pacote-card.recommended {
+                border: 2px solid #D4AF37 !important;
+                background: rgba(212, 175, 55, 0.15) !important;
+            }
+
+            .recommended-badge {
+                background: #D4AF37 !important;
+                color: #000 !important;
+                font-size: 0.6rem !important;
+                padding: 0.15rem 0.4rem !important;
+                border-radius: 4px !important;
+                margin-bottom: 0.3rem !important;
+                display: inline-block !important;
+            }
+
+            /* Seção Upsell */
+            .upsell {
+                background: #1a1a2e !important;
+                color: #fff !important;
+                padding: 1rem 0 !important;
+            }
+
+            .upsell .section-title h2,
+            .upsell .section-title p {
+                color: #fff !important;
+            }
+
+            .upsell .pacote-card {
+                background: rgba(255, 255, 255, 0.1) !important;
+                border-color: rgba(255, 255, 255, 0.2) !important;
+                color: #fff !important;
+            }
+
+            .upsell .pacote-card.recommended {
+                background: rgba(212, 175, 55, 0.2) !important;
+                border-color: #D4AF37 !important;
+            }
+
+            /* Preços */
+            .service-price,
+            .pacote-price {
+                font-size: 0.95rem !important;
+                color: #B8860B !important;
+                margin: 0.3rem 0 !important;
+            }
+
+            .service-description {
+                font-size: 0.75rem !important;
+                line-height: 1.3 !important;
+            }
+
+            .service-details {
+                font-size: 0.7rem !important;
+                margin-top: 0.4rem !important;
+                padding-top: 0.4rem !important;
+            }
+
+            .service-details p {
+                margin: 0.2rem 0 !important;
+            }
+
+            /* Ícones */
+            .service-icon {
+                width: 28px !important;
+                height: 28px !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            /* Pacotes features */
+            .pacote-tag {
+                font-size: 0.65rem !important;
+                padding: 0.2rem 0.5rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            .pacote-features {
+                font-size: 0.7rem !important;
+            }
+
+            .pacote-features li {
+                padding: 0.3rem 0 !important;
+            }
+
+            /* Fluxos */
+            #fluxos {
+                display: block !important;
+            }
+
+            .fluxo-container {
+                display: block !important;
+            }
+
+            .fluxo-item {
+                page-break-inside: avoid;
+                margin-bottom: 0.8rem !important;
+                padding: 0.8rem !important;
+                border: 1px solid #ddd !important;
+                border-radius: 8px !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .fluxo-item.not-recommended {
+                opacity: 0.4 !important;
+            }
+
+            .fluxo-item.recommended {
+                border: 2px solid #D4AF37 !important;
+                background: rgba(212, 175, 55, 0.1) !important;
+            }
+
+            .fluxo-title {
+                font-size: 1rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            .fluxo-steps {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 0.3rem !important;
+                align-items: center !important;
+            }
+
+            .fluxo-step {
+                flex: 1 !important;
+                min-width: auto !important;
+                padding: 0.5rem !important;
+                font-size: 0.7rem !important;
+            }
+
+            .fluxo-arrow {
+                font-size: 1rem !important;
+            }
+
+            /* Observações */
+            .observacoes {
+                display: block !important;
+            }
+
+            .obs-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.5rem !important;
+            }
+
+            .obs-item {
+                padding: 0.5rem !important;
+                font-size: 0.75rem !important;
+            }
+
+            .obs-icon {
+                width: 30px !important;
+                height: 30px !important;
+            }
+
+            /* Recorrência */
+            .recorrencia {
+                background: #f8f9fa !important;
+            }
+
+            /* Quebras de página otimizadas */
+            #entrada {
+                page-break-before: always;
+            }
+
+            #upsell {
+                page-break-before: always;
+            }
+
+            #recorrencia {
+                page-break-before: always;
+            }
+
+            #fluxos {
+                page-break-before: always;
+            }
+
+            .observacoes {
+                page-break-before: always;
+            }
+
+            /* Evitar overflow */
+            img, svg {
+                max-width: 100% !important;
+            }
+        }
+
+        /* Botão de Personalizar no Hero */
+        .cta-secondary {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: var(--branco);
+            border: 2px solid var(--branco);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .cta-secondary:hover {
+            background: var(--branco);
+            color: var(--preto);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 2rem;
+            }
+
+            .cta-secondary {
+                display: block;
+                margin: 1rem 0 0 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://i.ibb.co/Rps7060R/O-NOVO-MERCADO-Logo.png" alt="Logo Novo Mercado" class="hero-logo">
+            <h1>Plano 2026</h1>
+            <h2>Plano 2026 - O mapa de oportunidades e serviços com SPDA e Aterramento</h2>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#intro" class="cta-button">Explorar Estratégias</a>
+                <button class="cta-secondary" id="btnPersonalizar" style="border: none; cursor: pointer;">🎯 Personalizar Meu Plano</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Modal de Personalização -->
+    <div class="modal-overlay" id="modalPersonalizacao">
+        <div class="modal-content">
+            <button class="modal-close" id="btnFecharModal">&times;</button>
+            <h2 class="modal-title">📋 Personalize Seu Plano 2026</h2>
+            <p class="modal-subtitle">Responda algumas perguntas para receber recomendações personalizadas</p>
+            
+            <form id="formPersonalizacao">
+                <div class="form-group">
+                    <label class="form-label">Seu Nome *</label>
+                    <input type="text" class="form-input" id="inputNome" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nome da Empresa (opcional)</label>
+                    <input type="text" class="form-input" id="inputEmpresa" placeholder="Digite o nome da empresa">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Você é: *</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="perfil" value="autonomo" required>
+                            <span><strong>Autônomo</strong> - Trabalho por conta própria</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="perfil" value="clt" required>
+                            <span><strong>CLT</strong> - Funcionário de empresa</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="perfil" value="empresario" required>
+                            <span><strong>Empresário</strong> - Tenho minha própria empresa</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Status Atual: *</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="status" value="comecando" required>
+                            <span><strong>Começando agora</strong> - Iniciando no setor</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="status" value="conhecimento" required>
+                            <span><strong>Tenho conhecimento</strong> - Experiência consolidada</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="status" value="expandir" required>
+                            <span><strong>Quero expandir</strong> - Busco serviços maiores</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">✨ Gerar Meu Plano Personalizado</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Popup -->
+    <div class="loading-popup" id="loadingPopup">
+        <div class="loading-content">
+            <div class="loading-icon"></div>
+            <h3>✨ Gerando Seu Plano Personalizado</h3>
+            <p>Analisando seu perfil e selecionando as melhores oportunidades para você...</p>
+            <div class="loading-progress">
+                <div class="loading-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Intro Section -->
+    <section id="intro" class="intro">
+        <div class="container">
+            <div class="section-title">
+                <h2>A Estratégia em 3 Etapas</h2>
+                <p>Saia do padrão e aumente seu ticket médio organizando seus serviços de forma estratégica</p>
+            </div>
+            <div class="etapas-grid">
+                <div class="etapa-card">
+                    <div class="etapa-number">1</div>
+                    <h3>Canais de Entrada</h3>
+                    <p>Serviços rápidos com baixíssima fricção para conquistar o cliente. Escolha 1-2 portas de entrada e identifique gaps que geram oportunidades de upsell.</p>
+                </div>
+                <div class="etapa-card">
+                    <div class="etapa-number">2</div>
+                    <h3>Upsell Natural</h3>
+                    <p>Projetos, obras e estudos que surgem dos gaps identificados. Apresente pacotes completos com análise de criticidade.</p>
+                </div>
+                <div class="etapa-card">
+                    <div class="etapa-number">3</div>
+                    <h3>Recorrência</h3>
+                    <p>Contratos e mensalidades que garantem receita previsível. Feche 1-2 upsells e converta em planos de manutenção.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mensagem Personalizada (oculta por padrão) -->
+    <section class="personalized-message" id="mensagemPersonalizada">
+        <div class="container">
+            <h3>💡 <span id="tituloMensagem">Seu Plano Personalizado</span></h3>
+            <div class="message-content" id="conteudoMensagem">
+                <!-- Conteúdo será inserido via JavaScript -->
+            </div>
+            <div class="action-buttons">
+                <button class="reset-button" id="btnReset">🔄 Fazer Nova Análise</button>
+                <button class="print-button" id="btnPrint">🖨️ Imprimir / Salvar PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Canais de Entrada -->
+    <section id="entrada">
+        <div class="container">
+            <div class="section-title">
+                <h2>A) Canais de Entrada</h2>
+                <p>Serviços leves e rápidos que abrem as portas e revelam oportunidades</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h4>Diagnóstico 2026 SPDA</h4>
+                    <div class="service-price">R$ 1.800 - 4.000</div>
+                    <p class="service-description">Check de distância de segurança, DPS, anel</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Primeiro contato / pré-proposta</p>
+                        <p><strong>Prazo típico:</strong> 2-3 dias</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h4>Laudo Pós-Evento</h4>
+                    <div class="service-price">R$ 2.500 - 5.000</div>
+                    <p class="service-description">Tempestade/obra</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Após chuva forte/reforma</p>
+                        <p><strong>Prazo típico:</strong> 24-72h</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h4>Termografia Elétrica</h4>
+                    <div class="service-price">R$ 1.200 - 3.500</div>
+                    <p class="service-description">Quadros/SE/FV</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Junto do laudo</p>
+                        <p><strong>Prazo típico:</strong> 1 dia</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                    </div>
+                    <h4>Inspeção Elétrica NR-10</h4>
+                    <div class="service-price">R$ 1.500 - 4.000</div>
+                    <p class="service-description">Visual + testes</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Condomínios/comercial</p>
+                        <p><strong>Prazo típico:</strong> 1-2 dias</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                    </div>
+                    <h4>Auditoria de DPS/ZPR</h4>
+                    <div class="service-price">R$ 2.500 - 6.000</div>
+                    <p class="service-description">Energia + sinal</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Falso alarme/queima de placa</p>
+                        <p><strong>Prazo típico:</strong> 2-5 dias</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                        </svg>
+                    </div>
+                    <h4>Sondagem de Solo</h4>
+                    <div class="service-price">R$ 3.000 - 8.000</div>
+                    <p class="service-description">SEV/Wenner/CERV</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Projeto/retrofit de aterramento</p>
+                        <p><strong>Prazo típico:</strong> 1-2 dias campo + 2 dias relatório</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                        </svg>
+                    </div>
+                    <h4>As Built Mínimo</h4>
+                    <div class="service-price">R$ 2.000 - 6.000</div>
+                    <p class="service-description">Unifilar + pontos de terra/DPS</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Doc. desatualizada</p>
+                        <p><strong>Prazo típico:</strong> 3-7 dias</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h4>Due Diligence p/ Seguro</h4>
+                    <div class="service-price">R$ 3.000 - 9.000</div>
+                    <p class="service-description">Análise completa para apólices</p>
+                    <div class="service-details">
+                        <p><strong>Quando vender:</strong> Renovação de apólice</p>
+                        <p><strong>Prazo típico:</strong> 3-7 dias</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upsell Section -->
+    <section id="upsell" class="upsell">
+        <div class="container">
+            <div class="section-title">
+                <h2>B) Upsell Natural</h2>
+                <p>Projetos e obras que surgem dos gaps identificados na entrada</p>
+            </div>
+            
+            <div class="pacotes-grid">
+                <div class="pacote-card">
+                    <div class="pacote-tag">PROJETO SPDA</div>
+                    <h4>SPDA Completo</h4>
+                    <div class="pacote-price">R$ 6.000 - 20.000</div>
+                    <ul class="pacote-features">
+                        <li>Captação/descidas/aterramento</li>
+                        <li>Gatilho: Gaps de cobertura</li>
+                        <li>Prazo: 2-6 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">ATERRAMENTO</div>
+                    <h4>Projeto de Aterramento</h4>
+                    <div class="pacote-price">R$ 4.000 - 12.000</div>
+                    <ul class="pacote-features">
+                        <li>Anel 100% enterrado, malha</li>
+                        <li>Gatilho: Anel exposto / Resistência alta</li>
+                        <li>Prazo: 2-4 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">PROTEÇÃO</div>
+                    <h4>Pacote DPS - Energia</h4>
+                    <div class="pacote-price">R$ 5.000 - 18.000</div>
+                    <ul class="pacote-features">
+                        <li>T1/T2/T3 coordenados</li>
+                        <li>Gatilho: Queima em QGBT/QD</li>
+                        <li>Prazo: 1-2 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">SINAL</div>
+                    <h4>Pacote DPS - Sinal</h4>
+                    <div class="pacote-price">R$ 4.000 - 14.000</div>
+                    <ul class="pacote-features">
+                        <li>SLC/RS-485/Ethernet</li>
+                        <li>Gatilho: Falso alarme/automação caindo</li>
+                        <li>Prazo: 1-2 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">OBRA CIVIL</div>
+                    <h4>Retrofit Anel Perimetral</h4>
+                    <div class="pacote-price">R$ 12.000 - 45.000</div>
+                    <ul class="pacote-features">
+                        <li>Obra civil + testes (+ materiais)</li>
+                        <li>Gatilho: 20% aparente / não conformidade</li>
+                        <li>Prazo: 1-3 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">DESCIDAS</div>
+                    <h4>Upgrade de Descidas</h4>
+                    <div class="pacote-price">R$ 6.000 - 20.000</div>
+                    <ul class="pacote-features">
+                        <li>Rota/isoladores/simetria (+ materiais)</li>
+                        <li>Gatilho: Centelhamento/rota ruim</li>
+                        <li>Prazo: 1-2 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">SOLAR</div>
+                    <h4>Integração SPDA + FV</h4>
+                    <div class="pacote-price">R$ 6.000 - 22.000</div>
+                    <ul class="pacote-features">
+                        <li>DPS CC/CA + layout sem sombra</li>
+                        <li>Gatilho: Telhado solar</li>
+                        <li>Prazo: 2-4 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">ÁREA Ex</div>
+                    <h4>SPDA em Área Ex</h4>
+                    <div class="pacote-price">R$ 8.000 - 28.000</div>
+                    <ul class="pacote-features">
+                        <li>Memorial + componentes Ex</li>
+                        <li>Gatilho: Tanques/silos/Ex</li>
+                        <li>Prazo: 3-6 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">SUBESTAÇÃO</div>
+                    <h4>Health Check Subestação</h4>
+                    <div class="pacote-price">R$ 3.500 - 8.500</div>
+                    <ul class="pacote-features">
+                        <li>BT/MT</li>
+                        <li>Gatilho: Pós-evento/renovação</li>
+                        <li>Prazo: 1-2 dias</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">GERADOR</div>
+                    <h4>Teste de Gerador</h4>
+                    <div class="pacote-price">R$ 2.500 - 7.000</div>
+                    <ul class="pacote-features">
+                        <li>Partida/carga/sincronismo</li>
+                        <li>Gatilho: Pós-evento/contrato</li>
+                        <li>Prazo: 1 dia</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">MOBILIDADE</div>
+                    <h4>Pontos de Recarga VE</h4>
+                    <div class="pacote-price">R$ 3.500 - 10.000</div>
+                    <ul class="pacote-features">
+                        <li>Estudo completo</li>
+                        <li>Gatilho: Garagens/condomínios</li>
+                        <li>Prazo: 1-3 semanas</li>
+                    </ul>
+                </div>
+
+                <div class="pacote-card">
+                    <div class="pacote-tag">QUALIDADE</div>
+                    <h4>QEE - Qualidade de Energia</h4>
+                    <div class="pacote-price">R$ 3.500 - 9.000</div>
+                    <ul class="pacote-features">
+                        <li>Campanha completa</li>
+                        <li>Gatilho: Queima de DPS/eletrônica</li>
+                        <li>Prazo: 3-7 dias</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recorrência -->
+    <section id="recorrencia" class="recorrencia">
+        <div class="container">
+            <div class="section-title">
+                <h2>C) Recorrência</h2>
+                <p>Contratos e mensalidades que garantem receita previsível</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h4>PIM - Plano de Inspeção e Manutenção</h4>
+                    <div class="service-price">R$ 600 - 2.500/mês</div>
+                    <p class="service-description">1 inspeção anual + 1 pós-evento + relatórios</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> Por site; define Acompanhamento de atendimento</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h4>Contrato "SPDA + Termografia"</h4>
+                    <div class="service-price">R$ 900 - 3.200/mês</div>
+                    <p class="service-description">1 visita trimestral + termografia</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> Ideal p/ condomínio/comercial</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                        </svg>
+                    </div>
+                    <h4>Repositório de Evidências</h4>
+                    <div class="service-price">R$ 200 - 600/mês</div>
+                    <p class="service-description">Gestão de fotos, certificados, ART, laudos (5 anos)</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> Setup inicial R$ 1.500-3.000</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h4>Metrologia Calibrada</h4>
+                    <div class="service-price">R$ 1.500 - 5.000/visita</div>
+                    <p class="service-description">Execução + gestão de calibração</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> 1-2x/ano</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                    </div>
+                    <h4>Manutenção Preventiva de DPS</h4>
+                    <div class="service-price">R$ 800 - 2.500/mês</div>
+                    <p class="service-description">Inspeção/ensaio e trocas programadas</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> Materiais à parte</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
+                        </svg>
+                    </div>
+                    <h4>Plano FV + SPDA</h4>
+                    <div class="service-price">R$ 700 - 2.200/mês</div>
+                    <p class="service-description">Termografia FV + checagem de DPS CC/CA</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> Sites com telhado solar</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <h4>Inspeção Ex Periódica</h4>
+                    <div class="service-price">R$ 1.200 - 3.500/mês</div>
+                    <p class="service-description">SPDA/aterramento em áreas Ex</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> Mais alto rigor documental</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                        </svg>
+                    </div>
+                    <h4>Suporte Técnico/Consultoria</h4>
+                    <div class="service-price">R$ 1.000 - 3.000/mês</div>
+                    <p class="service-description">Pareceres 2026, RFIs, reuniões</p>
+                    <div class="service-details">
+                        <p><strong>Observação:</strong> Banco de horas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fluxos Prontos -->
+    <section id="fluxos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fluxos Completos</h2>
+                <p>Jornadas prontas do primeiro contato até a recorrência</p>
+            </div>
+            
+            <div class="fluxo-container">
+                <div class="fluxo-item" data-fluxo="condominio">
+                    <div class="fluxo-title">🏢 Condomínio</div>
+                    <div class="fluxo-steps">
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">ENTRADA</div>
+                            <div class="fluxo-step-title">Diagnóstico 2026</div>
+                            <div class="fluxo-step-price">R$ 2.500</div>
+                        </div>
+                        <div class="fluxo-arrow">→</div>
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">UPSELL</div>
+                            <div class="fluxo-step-title">Pacote DPS Energia + Sinal</div>
+                            <div class="fluxo-step-price">R$ 12k - 24k</div>
+                        </div>
+                        <div class="fluxo-arrow">→</div>
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">RECORRÊNCIA</div>
+                            <div class="fluxo-step-title">PIM + Termografia</div>
+                            <div class="fluxo-step-price">R$ 1,5k - 2,5k/mês</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fluxo-item" data-fluxo="industria">
+                    <div class="fluxo-title">🏭 Indústria / Atmosfera Explosiva</div>
+                    <div class="fluxo-steps">
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">ENTRADA</div>
+                            <div class="fluxo-step-title">Laudo Pós-Evento</div>
+                            <div class="fluxo-step-price">R$ 3k - 5k</div>
+                        </div>
+                        <div class="fluxo-arrow">→</div>
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">UPSELL</div>
+                            <div class="fluxo-step-title">Projeto SPDA Ex + Retrofit</div>
+                            <div class="fluxo-step-price">R$ 18k - 60k</div>
+                        </div>
+                        <div class="fluxo-arrow">→</div>
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">RECORRÊNCIA</div>
+                            <div class="fluxo-step-title">Inspeção Ex + Repositório</div>
+                            <div class="fluxo-step-price">R$ 1,5k - 3,5k/mês</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fluxo-item" data-fluxo="solar">
+                    <div class="fluxo-title">☀️ Comercial com Energia Solar</div>
+                    <div class="fluxo-steps">
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">ENTRADA</div>
+                            <div class="fluxo-step-title">Auditoria DPS/ZPR</div>
+                            <div class="fluxo-step-price">R$ 3k - 6k</div>
+                        </div>
+                        <div class="fluxo-arrow">→</div>
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">UPSELL</div>
+                            <div class="fluxo-step-title">Integração SPDA + FV</div>
+                            <div class="fluxo-step-price">R$ 10k - 28k</div>
+                        </div>
+                        <div class="fluxo-arrow">→</div>
+                        <div class="fluxo-step">
+                            <div class="fluxo-step-label">RECORRÊNCIA</div>
+                            <div class="fluxo-step-title">Plano FV + SPDA</div>
+                            <div class="fluxo-step-price">R$ 700 - 2,2k/mês</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Observações -->
+    <section class="observacoes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Observações Importantes</h2>
+                <p>Diretrizes para precificação e negociação</p>
+            </div>
+            <div class="obs-grid">
+                <div class="obs-item">
+                    <div class="obs-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="obs-content">
+                        <h4>Materiais Separados</h4>
+                        <p>Não inclua materiais nos tickets de engenharia/serviço. Apresente-os como linha separada (DPS, conectores, cabos, exotérmica, isoladores).</p>
+                    </div>
+                </div>
+
+                <div class="obs-item">
+                    <div class="obs-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        </svg>
+                    </div>
+                    <div class="obs-content">
+                        <h4>Variação Regional</h4>
+                        <p>Região e acesso (altura, telhado complexo, áreas Ex) impactam de +15% a +40% no valor final.</p>
+                    </div>
+                </div>
+
+                <div class="obs-item">
+                    <div class="obs-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="obs-content">
+                        <h4>Pacotes e Combos</h4>
+                        <p>Aplique desconto de 10-20% em pacotes que usem o mesmo deslocamento (ex: Laudo 2026 + Termografia + As built).</p>
+                    </div>
+                </div>
+
+                <div class="obs-item">
+                    <div class="obs-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div class="obs-content">
+                        <h4>Obras e BDI</h4>
+                        <p>Para obras (retrofit anel/descidas), mantenha BDI adequado e ressalve possíveis interferências civis no contrato.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ========================================
+        // DADOS DE PERSONALIZAÇÃO
+        // ========================================
+        const DADOS_PERSONALIZACAO = {
+            autonomo_comecando: {
+                titulo: "Análise Estratégica - Perfil Autônomo Iniciante",
+                mensagem: `<p><strong>Prezado(a) {nome}</strong>,</p>
+
+<p>Com base no seu perfil como profissional autônomo que está iniciando no mercado de SPDA (Sistema de Proteção contra Descargas Atmosféricas) e aterramento, desenvolvemos uma estratégia personalizada focada em três pilares fundamentais: <strong>baixo investimento inicial, aprendizado acelerado e retorno financeiro rápido</strong>.</p>
+
+<p><strong>📋 FASE 1 - CANAIS DE ENTRADA (Seus primeiros 90 dias)</strong></p>
+
+<p>Recomendamos <strong>4 serviços estratégicos</strong> que exigem investimento mínimo em equipamentos e proporcionam aprendizado rápido na prática. Estes serviços estão destacados abaixo na Seção A.</p>
+
+<p><strong>Meta inicial:</strong> 2-3 diagnósticos/mês nos primeiros 60 dias<br>
+<strong>Investimento em equipamentos:</strong> R$ 3.000-5.000 (retorno em 2-3 serviços)</p>
+
+<p><strong>💰 FASE 2 - PRIMEIROS UPSELLS (Meses 3-6)</strong></p>
+
+<p>Após dominar a entrada, expanda para projetos com melhor margem. Os 3 serviços recomendados da Seção B são ideais para esta fase.</p>
+
+<p><strong>🔄 FASE 3 - RECORRÊNCIA (A partir do mês 6)</strong></p>
+
+<p>Construa base de 2 contratos recorrentes para estabilizar seu fluxo de caixa. Veja os serviços recomendados na Seção C.</p>
+
+<p><strong>📊 PROJEÇÃO FINANCEIRA - PRIMEIROS 12 MESES</strong></p>
+<ul>
+<li><strong>Meses 1-3:</strong> Foco em entrada (A) → Faturamento esperado: R$ 8.000-15.000/mês</li>
+<li><strong>Meses 4-6:</strong> Entrada + Upsells (A+B) → Faturamento esperado: R$ 15.000-30.000/mês</li>
+<li><strong>Meses 7-12:</strong> Mix completo (A+B+C) → Faturamento esperado: R$ 25.000-45.000/mês</li>
+<li><strong>Receita recorrente no mês 12:</strong> R$ 3.000-6.000/mês (base de 6-10 contratos)</li>
+</ul>
+
+<p><strong>🎯 DICA ESTRATÉGICA:</strong> Nos primeiros diagnósticos, use a metodologia "semáforo": fotografe tudo e classifique achados em verde (conforme), âmbar (atenção) e vermelho (crítico). Isso facilita o upsell natural!</p>`,
+                secaoA: ["diagnostico_2026", "termografia", "inspecao_nr10", "projeto_aterramento"],
+                secaoB: ["projeto_spda", "dps_energia", "upgrade_descidas"],
+                secaoC: ["repositorio", "manutencao_dps"],
+                fluxos: ["condominio"]
+            },
+
+            autonomo_conhecimento: {
+                titulo: "Análise Estratégica - Perfil Autônomo Experiente",
+                mensagem: `<p><strong>Prezado(a) {nome}</strong>,</p>
+
+<p>Seu perfil demonstra experiência consolidada no setor. Nossa análise identificou que você está em posição privilegiada para <strong>diversificar serviços técnicos especializados</strong> e <strong>construir uma base sólida de contratos recorrentes</strong>.</p>
+
+<p><strong>📋 PORTFÓLIO AMPLIADO</strong></p>
+
+<p>Como profissional experiente, seu portfólio deve refletir expertise técnica. Os 5 serviços recomendados na Seção A incluem especialidades que poucos dominam.</p>
+
+<p><strong>💰 PROJETOS DE ALTA COMPLEXIDADE</strong></p>
+
+<p>Aproveite sua expertise para serviços com maior valor agregado. A Seção B destaca 5 projetos que permitem aplicar todo seu conhecimento com excelente margem.</p>
+
+<p>Destaque especial para <strong>Integração SPDA + FV (Fotovoltaica)</strong>: mercado em explosão com grande oportunidade de parcerias com integradores solares.</p>
+
+<p><strong>🔄 CONSTRUÇÃO DE BASE RECORRENTE</strong></p>
+
+<p>Sua prioridade agora é <strong>previsibilidade de receita</strong>. Meta realista: 8-12 contratos PIM (Plano de Inspeção e Manutenção) no primeiro ano.</p>
+
+<p><strong>📊 PROJEÇÃO - PRÓXIMOS 12 MESES</strong></p>
+<ul>
+<li><strong>Receita de projetos (A+B):</strong> R$ 35.000-60.000/mês</li>
+<li><strong>Receita recorrente (C):</strong> R$ 8.000-15.000/mês (10-15 contratos)</li>
+<li><strong>Faturamento total:</strong> R$ 43.000-75.000/mês</li>
+<li><strong>% Recorrente:</strong> 20-25% (meta: aumentar para 30-35% em 12 meses)</li>
+</ul>
+
+<p><strong>💡 ESTRATÉGIA:</strong> Seu diferencial está na expertise técnica. Invista em certificações avançadas (NBR 5419, IEC 62305) e participe de grupos técnicos para consolidar autoridade no mercado.</p>`,
+                secaoA: ["diagnostico_2026", "laudo_pos_evento", "auditoria_dps", "termografia", "sondagem"],
+                secaoB: ["projeto_spda", "projeto_aterramento", "dps_energia", "dps_sinal", "integracao_spda_fv"],
+                secaoC: ["pim", "contrato_spda_termo", "plano_fv_spda"],
+                fluxos: ["condominio", "solar"]
+            },
+
+            autonomo_expandir: {
+                titulo: "Análise Estratégica - Perfil Autônomo em Expansão",
+                mensagem: `<p><strong>Prezado(a) {nome}</strong>,</p>
+
+<p>Você está no momento crítico de <strong>transição de autônomo para empresário de fato</strong>. Esta análise foi desenvolvida para profissionais que buscam <strong>projetos de alto valor agregado</strong>, <strong>clientes corporativos</strong> e <strong>construção de patrimônio através de contratos recorrentes de longo prazo</strong>.</p>
+
+<p><strong>🎯 SEU OBJETIVO</strong></p>
+
+<p>Não é mais "fechar qualquer serviço", mas <strong>selecionar projetos estratégicos</strong> que:</p>
+<ul>
+<li>Gerem tickets acima de R$ 10.000</li>
+<li>Estabeleçam relacionamentos de longo prazo</li>
+<li>Posicionem você como consultor especialista</li>
+<li>Construam base recorrente de R$ 15.000-25.000/mês</li>
+</ul>
+
+<p><strong>💰 PROJETOS DE ALTO VALOR (Seção B - Foco nos TOP 3)</strong></p>
+
+<p>1. <strong>Retrofit Anel Perimetral</strong> (R$ 12.000-45.000) - Maior ticket individual<br>
+2. <strong>SPDA em Área Ex</strong> (R$ 8.000-28.000) - Nicho premium com baixíssima concorrência<br>
+3. <strong>Integração SPDA + FV</strong> (R$ 6.000-22.000) - Mercado aquecido com potencial de parcerias B2B</p>
+
+<p><strong>🔄 BASE RECORRENTE ESTRATÉGICA</strong></p>
+
+<p>Meta: 12-18 contratos recorrentes gerando R$ 18.000-28.000/mês. Isso cobre seus custos fixos e libera você para focar em projetos grandes.</p>
+
+<p><strong>📊 PROJEÇÃO - 12-18 MESES</strong></p>
+
+<p><strong>Cenário Conservador:</strong></p>
+<ul>
+<li>Projetos (B): R$ 50.000-80.000/mês</li>
+<li>Contratos (C): R$ 15.000-20.000/mês</li>
+<li><strong>Total: R$ 65.000-100.000/mês</strong></li>
+</ul>
+
+<p><strong>Cenário Otimista (após 18 meses):</strong></p>
+<ul>
+<li>Projetos (B): R$ 80.000-120.000/mês</li>
+<li>Contratos (C): R$ 22.000-35.000/mês</li>
+<li><strong>Total: R$ 102.000-155.000/mês</strong></li>
+</ul>
+
+<p><strong>🚀 PRÓXIMO PASSO IMEDIATO:</strong></p>
+<ol>
+<li><strong>Próximos 30 dias:</strong> Identifique 3-5 clientes com potencial para retrofit ou área Ex</li>
+<li><strong>Próximos 60 dias:</strong> Feche 2 contratos PIM corporativos</li>
+<li><strong>Próximos 90 dias:</strong> Estabeleça 2 parcerias com integradores solares</li>
+</ol>
+
+<p><strong>Você não está mais construindo um trabalho autônomo. Está construindo um ativo de longo prazo.</strong></p>`,
+                secaoA: ["diagnostico_2026", "laudo_pos_evento", "auditoria_dps", "termografia", "sondagem", "as_built"],
+                secaoB: ["projeto_spda", "retrofit_anel", "spda_area_ex", "integracao_spda_fv", "health_check", "pontos_recarga_ve", "qee"],
+                secaoC: ["pim", "contrato_spda_termo", "plano_fv_spda", "suporte_consultoria"],
+                fluxos: ["condominio", "industria", "solar"]
+            },
+
+            clt_comecando: {
+                titulo: "Análise Estratégica - Perfil CLT Iniciante",
+                mensagem: `<p><strong>Prezado(a) {nome}</strong>{empresa_texto},</p>
+
+<p>Como profissional CLT (Consolidação das Leis do Trabalho) iniciando sua atuação no setor de SPDA e aterramento, sua estratégia deve focar em <strong>demonstrar valor rapidamente</strong>, <strong>estruturar processos</strong> e <strong>posicionar-se como peça-chave para compliance e organização técnica</strong>.</p>
+
+<p><strong>🎯 SEU OBJETIVO NOS PRIMEIROS 6 MESES</strong></p>
+<ul>
+<li>Provar competência técnica através de <strong>organização e processos</strong></li>
+<li>Gerar <strong>visibilidade interna</strong> (seu gestor precisa ver resultados)</li>
+<li>Identificar <strong>oportunidades de negócio</strong> que a empresa está perdendo</li>
+<li>Criar <strong>base documental</strong> que torne você indispensável</li>
+</ul>
+
+<p><strong>📋 SERVIÇOS DE ENTRADA ESTRATÉGICOS (Seção A)</strong></p>
+
+<p>Como iniciante em empresa, priorize serviços que tenham <strong>processo claro</strong>, gerem <strong>documentação estruturada</strong> e atendam <strong>obrigações legais</strong>.</p>
+
+<p><strong>Diferencial:</strong> Crie templates padronizados de relatório - isso vira padrão da empresa e mostra sua capacidade organizacional!</p>
+
+<p><strong>💰 PRIMEIROS UPSELLS (Seção B)</strong></p>
+
+<p>Mesmo sendo iniciante, você precisa mostrar <strong>visão de negócio</strong>. Após cada diagnóstico, apresente relatório interno: "Este cliente tem potencial para projeto de R$ X".</p>
+
+<p><strong>🔄 CONSTRUIR BASE RECORRENTE - ESSENCIAL</strong></p>
+
+<p><strong>Este é o diferencial que torna você indispensável!</strong> Proponha à gestão estruturar contratos PIM para todos clientes que fizeram projeto. Você cria o processo completo e se torna estratégico.</p>
+
+<p><strong>📊 SEU IMPACTO MENSURÁVEL EM 6 MESES</strong></p>
+<ul>
+<li><strong>Processos criados:</strong> 3-5 procedimentos padronizados</li>
+<li><strong>Ferramentas desenvolvidas:</strong> 2-3 planilhas/checklists que viram padrão</li>
+<li><strong>Pipeline comercial:</strong> Identificação de oportunidades de upsell</li>
+<li><strong>Base recorrente:</strong> Estruturar X contratos PIM gerando receita previsível</li>
+</ul>
+
+<p><strong>💡 ESTRATÉGIA DE POSICIONAMENTO:</strong> Envie e-mail semanal ao gestor com resumo da semana + oportunidades identificadas. Apresente mensalmente indicadores de serviços realizados + pipeline. <strong>Visibilidade é essencial!</strong></p>
+
+<p><strong>Seu objetivo não é apenas fazer o trabalho, é criar o sistema que faz o trabalho.</strong></p>`,
+                secaoA: ["diagnostico_2026", "inspecao_nr10", "termografia", "as_built"],
+                secaoB: ["projeto_aterramento", "dps_energia"],
+                secaoC: ["pim", "repositorio", "contrato_spda_termo"],
+                fluxos: ["condominio"]
+            },
+
+            clt_conhecimento: {
+                titulo: "Análise Estratégica - Perfil CLT Experiente",
+                mensagem: `<p><strong>Prezado(a) {nome}</strong>{empresa_texto},</p>
+
+<p>Como profissional CLT com experiência consolidada, você está na posição ideal para <strong>maximizar valor para a empresa</strong> e, consequentemente, <strong>para sua carreira</strong>. Sua estratégia: <strong>criar carteira sólida de contratos recorrentes</strong>, <strong>liderar projetos complexos</strong> e <strong>posicionar-se como consultor interno indispensável</strong>.</p>
+
+<p><strong>🎯 SEU OBJETIVO ESTRATÉGICO</strong></p>
+<ul>
+<li><strong>Previsibilidade de receita:</strong> Liderar criação de base recorrente (40-50% da receita do setor)</li>
+<li><strong>Projetos estratégicos:</strong> Conduzir projetos de alto valor e complexidade técnica</li>
+<li><strong>Posicionamento interno:</strong> Tornar-se referência técnica e comercial</li>
+<li><strong>Mentoria:</strong> Estruturar conhecimento para replicação (você vira líder técnico)</li>
+</ul>
+
+<p><strong>📋 PORTFÓLIO COMPLETO (Seção A)</strong></p>
+
+<p>Seu papel não é mais executar tudo, mas <strong>orquestrar e revisar</strong>. Você executa os complexos e delega os simples.</p>
+
+<p><strong>💰 PROJETOS DE COMPLEXIDADE ALTA (Seção B)</strong></p>
+
+<p>6 serviços que requerem <strong>sua experiência</strong> e geram grande impacto. Destaque para Health Check Subestação combinado com QEE (Qualidade de Energia) - pacote premium de R$ 12.000-18.000.</p>
+
+<p><strong>🔄 CONSTRUÇÃO DE IMPÉRIO RECORRENTE (PRIORIDADE MÁXIMA)</strong></p>
+
+<p><strong>Este é o seu legado na empresa:</strong> transformar serviços pontuais em receita previsível de longo prazo.</p>
+
+<p><strong>Objetivo ambicioso:</strong> Estruturar 20-30 contratos PIM no próximo ano<br>
+<strong>Taxa de conversão esperada:</strong> 60-70% dos projetos viram PIM<br>
+<strong>IMPACTO:</strong> 25 contratos × R$ 1.500 = R$ 37.500/mês recorrente</p>
+
+<p><strong>📊 IMPACTO ESPERADO EM 12 MESES</strong></p>
+
+<p><strong>Cenário Conservador:</strong></p>
+<ul>
+<li>Projetos (B): R$ 80.000-120.000/mês</li>
+<li>Base recorrente (C): 18-25 contratos = R$ 25.000-40.000/mês</li>
+<li>Receita total do seu setor: R$ 105.000-160.000/mês</li>
+<li><strong>% Recorrente: 24-30%</strong></li>
+</ul>
+
+<p><strong>Cenário Otimista:</strong></p>
+<ul>
+<li>Projetos (B): R$ 120.000-180.000/mês</li>
+<li>Base recorrente (C): 30-40 contratos = R$ 40.000-60.000/mês</li>
+<li>Receita total: R$ 160.000-240.000/mês</li>
+<li><strong>% Recorrente: 33-35%</strong></li>
+</ul>
+
+<p><strong>💡 ESTRATÉGIA DE CARREIRA:</strong> Após 6-9 meses de resultados, apresente "Proposta de Coordenação de Contratos Recorrentes". Argumento: "Gestão especializada pode aumentar retenção de 70% para 90%".</p>
+
+<p><strong>Você não é mais apenas um técnico experiente. Você é o arquiteto da operação recorrente da empresa.</strong></p>`,
+                secaoA: ["diagnostico_2026", "laudo_pos_evento", "auditoria_dps", "termografia", "sondagem", "due_diligence"],
+                secaoB: ["projeto_spda", "projeto_aterramento", "dps_energia", "dps_sinal", "health_check", "integracao_spda_fv"],
+                secaoC: ["pim", "contrato_spda_termo", "repositorio", "metrologia", "plano_fv_spda"],
+                fluxos: ["condominio", "solar"]
+            },
+
+        };
+
+        // ========================================
+        // INTERAÇÕES DO MODAL
+        // ========================================
+        const modal = document.getElementById('modalPersonalizacao');
+        const btnPersonalizar = document.getElementById('btnPersonalizar');
+        const btnFecharModal = document.getElementById('btnFecharModal');
+        const formPersonalizacao = document.getElementById('formPersonalizacao');
+        const btnReset = document.getElementById('btnReset');
+        const loadingPopup = document.getElementById('loadingPopup');
+
+        // Abrir modal
+        btnPersonalizar.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('active');
+        });
+
+        // Fechar modal
+        btnFecharModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        // Fechar ao clicar fora
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Efeito visual nos radio buttons
+        document.querySelectorAll('.radio-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const input = option.querySelector('input[type="radio"]');
+                const name = input.name;
+                
+                // Remove selected de todos do mesmo grupo
+                document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                    radio.closest('.radio-option').classList.remove('selected');
+                });
+                
+                // Adiciona selected no clicado
+                option.classList.add('selected');
+                input.checked = true;
+            });
+        });
+
+        // Continua...
+
+        // Adicionar os perfis restantes ao objeto DADOS_PERSONALIZACAO
+        DADOS_PERSONALIZACAO.clt_expandir = {
+            titulo: "Análise Estratégica - Perfil CLT Sênior em Expansão",
+            mensagem: `<p><strong>Prezado(a) {nome}</strong>{empresa_texto},</p>
+
+<p>Como profissional CLT sênior buscando expansão, você está em momento crítico de <strong>transição para liderança estratégica</strong>. Sua missão: <strong>arquitetar crescimento da empresa</strong>, <strong>liderar projetos transformadores</strong> e <strong>posicionar-se como consultor interno indispensável</strong>.</p>
+
+<p><strong>🎯 SUA VISÃO ESTRATÉGICA (12-24 meses)</strong></p>
+<ul>
+<li>Liderar verticais estratégicas: Áreas Classificadas, Grandes Retrofits, Contratos Corporativos</li>
+<li>Construir império recorrente: 60-70% da receita em contratos de longo prazo</li>
+<li>Mentoria de equipe: Formar 3-5 profissionais que repliquem sua qualidade</li>
+<li>Posicionamento executivo: Participar de reuniões C-level</li>
+</ul>
+
+<p><strong>💰 PROJETOS ESTRATÉGICOS DE ALTO IMPACTO (Seção B - foco nos TOP 5)</strong></p>
+
+<p>1. <strong>Retrofit Anel Perimetral</strong> (R$ 12.000-45.000) - Maior visibilidade executiva<br>
+2. <strong>SPDA em Área Ex</strong> (R$ 8.000-28.000) - Nicho ultra-especializado<br>
+3. <strong>Health Check Subestação + QEE</strong> (R$ 12.000-18.000 combinado) - Análise preditiva<br>
+4. <strong>Pontos de Recarga VE</strong> (R$ 8.000-15.000) - Mercado nascente<br>
+5. <strong>Integração SPDA + FV</strong> - Canal B2B escalável</p>
+
+<p><strong>🔄 IMPÉRIO RECORRENTE (META: 60-70% receita)</strong></p>
+
+<p><strong>Contratos em 3 Camadas:</strong></p>
+<ul>
+<li><strong>Premium:</strong> PIM Corporativo (R$ 1.800-3.500/mês) | Meta: 15-25 contratos</li>
+<li><strong>Gold:</strong> Contratos médios (R$ 1.200-2.800/mês) | Meta: 20-30 contratos</li>
+<li><strong>Silver:</strong> Complementares | Meta: 15-20 contratos</li>
+</ul>
+
+<p><strong>📊 PROJEÇÃO 18 MESES</strong></p>
+<ul>
+<li>Projetos (B): R$ 150.000-250.000/mês</li>
+<li>Base recorrente (C): 50-70 contratos = R$ 80.000-130.000/mês</li>
+<li><strong>Total: R$ 230.000-380.000/mês (do setor que você lidera)</strong></li>
+</ul>
+
+<p><strong>🚀 SUA TRANSFORMAÇÃO:</strong> De técnico experiente para <strong>Coordenador/Gerente Técnico</strong> em 12 meses, com equipe de 3-5 pessoas sob sua liderança.</p>`,
+            secaoA: ["diagnostico_2026", "laudo_pos_evento", "auditoria_dps", "termografia", "sondagem", "as_built", "due_diligence", "inspecao_nr10", "metrologia"],
+            secaoB: ["retrofit_anel", "spda_area_ex", "health_check", "teste_gerador", "pontos_recarga_ve", "qee", "integracao_spda_fv", "projeto_spda"],
+            secaoC: ["pim", "inspecao_ex", "suporte_consultoria", "contrato_spda_termo", "plano_fv_spda", "manutencao_dps"]
+        };
+
+        DADOS_PERSONALIZACAO.empresario_comecando = {
+            titulo: "Análise Estratégica - Perfil Empresário Iniciante",
+            mensagem: `<p><strong>Prezado(a) {nome}</strong>{empresa_texto},</p>
+
+<p>Como empresário iniciante, você está na fase mais crítica: <strong>sobrevivência e estruturação nos primeiros 12-18 meses</strong>. Esta análise garante que sua empresa não apenas sobreviva, mas <strong>construa fundações sólidas para crescimento sustentável</strong>.</p>
+
+<p><strong>🎯 SEU DESAFIO CRÍTICO (Primeiros 12 meses)</strong></p>
+<ul>
+<li><strong>Fluxo de caixa previsível:</strong> Construir base recorrente de R$ 15.000-30.000/mês</li>
+<li><strong>Posicionamento comercial:</strong> Diferenciação clara no mercado local</li>
+<li><strong>Processos estruturados:</strong> Operação que não dependa 100% de você</li>
+<li><strong>Pipeline consistente:</strong> 10-15 oportunidades ativas permanentemente</li>
+</ul>
+
+<p><strong>⚠️ ARMADILHA FATAL:</strong> Focar APENAS em "fechar qualquer serviço" gera receita inconsistente e dependência de novos clientes todo mês. <strong>SOLUÇÃO:</strong> Construir base recorrente desde o DIA 1!</p>
+
+<p><strong>📋 PORTFÓLIO ROBUSTO (Seção A - 7 serviços)</strong></p>
+
+<p>Como empresa, você precisa de portfolio completo para não perder oportunidades. Meta agressiva: 10-15 diagnósticos/mês convertendo 40-50% em projetos ou contratos.</p>
+
+<p><strong>💰 PROJETOS DE UPSELL (Seção B - 5 serviços)</strong></p>
+
+<p>Após estruturar entrada (meses 1-3), expanda para projetos com melhor margem. Ticket médio esperado: R$ 8.000-12.000.</p>
+
+<p><strong>🔄 BASE RECORRENTE (PRIORIDADE CRÍTICA desde mês 1)</strong></p>
+
+<p><strong>META NÃO-NEGOCIÁVEL:</strong></p>
+<ul>
+<li><strong>Mês 6:</strong> 5-8 contratos (R$ 6.000-12.000/mês)</li>
+<li><strong>Mês 12:</strong> 12-18 contratos (R$ 15.000-30.000/mês)</li>
+<li><strong>Mês 18:</strong> 20-30 contratos (R$ 25.000-50.000/mês)</li>
+</ul>
+
+<p><strong>Por quê isso é CRÍTICO:</strong> Receita recorrente cobre custos fixos, reduz pressão de vendas mensais e gera previsibilidade de caixa.</p>
+
+<p><strong>📊 PROJEÇÃO PRIMEIROS 18 MESES</strong></p>
+<ul>
+<li><strong>Meses 1-3:</strong> R$ 25.000-45.000/mês (sobrevivência)</li>
+<li><strong>Meses 4-6:</strong> R$ 40.000-70.000/mês (estruturação)</li>
+<li><strong>Meses 7-12:</strong> R$ 80.000-130.000/mês (consolidação)</li>
+<li><strong>Meses 13-18:</strong> R$ 100.000-180.000/mês (crescimento)</li>
+</ul>
+
+<p><strong>💡 CAPITAL DE GIRO MÍNIMO:</strong> R$ 50.000-80.000 para primeiros 6 meses. <strong>REGRA:</strong> Não abra empresa com menos de R$ 40k em caixa!</p>`,
+            secaoA: ["diagnostico_2026", "laudo_pos_evento", "termografia", "inspecao_nr10", "auditoria_dps", "sondagem", "as_built"],
+            secaoB: ["projeto_spda", "projeto_aterramento", "dps_energia", "dps_sinal", "upgrade_descidas"],
+            secaoC: ["pim", "contrato_spda_termo", "repositorio", "manutencao_dps"]
+        };
+
+        DADOS_PERSONALIZACAO.empresario_conhecimento = {
+            titulo: "Análise Estratégica - Perfil Empresário com Conhecimento",
+            mensagem: `<p><strong>Prezado(a) {nome}</strong>{empresa_texto},</p>
+
+<p>Sua empresa já superou a fase crítica de sobrevivência. Agora você enfrenta o desafio de <strong>crescimento sustentável</strong> e <strong>profissionalização da operação</strong>. Objetivo: <strong>dobrar de tamanho</strong> e <strong>criar operação que funcione sem sua presença 24/7</strong>.</p>
+
+<p><strong>🎯 SEU DESAFIO ESTRATÉGICO (18-24 meses)</strong></p>
+<ul>
+<li><strong>Escalar receita:</strong> De R$ 100k para R$ 200-300k/mês</li>
+<li><strong>Profissionalizar operação:</strong> Processos, sistemas, equipe estruturada</li>
+<li><strong>Base recorrente robusta:</strong> 40-60% da receita em contratos longo prazo</li>
+<li><strong>Diferenciação de mercado:</strong> Nichos especializados de alto valor</li>
+<li><strong>Liberdade operacional:</strong> Empresa funciona sem você apagar incêndios</li>
+</ul>
+
+<p><strong>⚠️ O GRANDE ERRO:</strong> Continuar operando como "autônomo com CNPJ". Você está em todos os projetos, aprova tudo, vende tudo. Resultado: empresa não cresce além da sua capacidade pessoal.</p>
+
+<p><strong>SOLUÇÃO:</strong> Transformar empresa centrada no fundador em <strong>operação sistêmica</strong> com liderança distribuída.</p>
+
+<p><strong>📋 PORTFÓLIO COMPLETO (Seção A - todos os 9 serviços)</strong></p>
+
+<p>Você não executa mais, <strong>gerencia</strong>. Estrutura: 2-3 técnicos executando + 1 coordenador revisando + você 20% execução técnica (casos complexos) + 80% gestão/comercial estratégico.</p>
+
+<p><strong>💰 PROJETOS ESTRATÉGICOS (Seção B - foco nos 5 de maior valor)</strong></p>
+
+<p><strong>Projetos Âncora (maior foco comercial):</strong></p>
+<ol>
+<li><strong>Retrofit Anel Perimetral</strong> (R$ 12.000-45.000) - 3 retrofits/mês = R$ 80k-120k</li>
+<li><strong>Integração SPDA + FV</strong> (R$ 6.000-22.000) - Canal B2B com 5-8 integradores = 10-20 projetos/mês</li>
+<li><strong>SPDA em Área Ex</strong> (R$ 8.000-28.000) - Posicionar como ESPECIALISTA regional</li>
+</ol>
+
+<p><strong>🔄 IMPÉRIO RECORRENTE (META: 40-60% receita)</strong></p>
+
+<p><strong>Estrutura em 3 Níveis:</strong></p>
+<ul>
+<li><strong>Platinum:</strong> PIM Corporativo Premium (R$ 2.000-4.000/mês) | Meta: 15-25 contratos</li>
+<li><strong>Gold:</strong> Contratos médios (R$ 1.200-2.800/mês) | Meta: 20-30 contratos</li>
+<li><strong>Silver:</strong> Básicos (R$ 300-700/mês) | Meta: 40-60 contratos</li>
+</ul>
+
+<p><strong>📊 PROJEÇÃO 24 MESES</strong></p>
+
+<p><strong>Ano 1 (12 meses):</strong></p>
+<ul>
+<li>Faturamento: R$ 180.000-250.000/mês</li>
+<li>Receita recorrente: R$ 75.000-110.000/mês (40-45%)</li>
+<li>Equipe: 10-15 pessoas</li>
+<li>Lucro líquido: R$ 55.000-85.000/mês</li>
+</ul>
+
+<p><strong>Ano 2 (24 meses):</strong></p>
+<ul>
+<li>Faturamento: R$ 280.000-400.000/mês</li>
+<li>Receita recorrente: R$ 150.000-220.000/mês (50-55%)</li>
+<li>Equipe: 18-25 pessoas</li>
+<li>Lucro líquido: R$ 95.000-150.000/mês</li>
+<li><strong>Valuation: R$ 5MM-8MM</strong> (empresas recorrentes valem 3-5x mais)</li>
+</ul>
+
+<p><strong>🚀 SUA TRANSFORMAÇÃO:</strong> De empresário que "faz tudo" para <strong>CEO que lidera organização</strong>, trabalhando MENOS com mais qualidade de vida.</p>`,
+            secaoA: ["diagnostico_2026", "laudo_pos_evento", "auditoria_dps", "termografia", "sondagem", "inspecao_nr10", "as_built", "due_diligence", "metrologia"],
+            secaoB: ["projeto_spda", "retrofit_anel", "integracao_spda_fv", "spda_area_ex", "dps_energia", "dps_sinal", "projeto_aterramento", "upgrade_descidas", "health_check"],
+            secaoC: ["pim", "inspecao_ex", "suporte_consultoria", "contrato_spda_termo", "plano_fv_spda", "manutencao_dps"]
+        };
+
+        DADOS_PERSONALIZACAO.empresario_expandir = {
+            titulo: "Análise Estratégica - Perfil Empresário em Expansão Agressiva",
+            mensagem: `<p><strong>Prezado(a) {nome}</strong>{empresa_texto},</p>
+
+<p>Sua empresa atingiu maturidade. Agora você busca <strong>crescimento exponencial</strong>, <strong>domínio regional</strong> e <strong>construção de empresa de referência nacional</strong>. Objetivo: <strong>R$ 600k-1,2MM/mês em 24-36 meses</strong>, com valuation de <strong>R$ 15MM-30MM+</strong>.</p>
+
+<p><strong>🎯 SUA VISÃO ESTRATÉGICA (36 meses)</strong></p>
+<ul>
+<li><strong>Domínio regional:</strong> Referência absoluta em 2-3 estados</li>
+<li><strong>Especialização premium:</strong> Líder nacional em nichos de alto valor</li>
+<li><strong>Contratos transformadores:</strong> 3-5 "mega-contas" (R$ 2MM-10MM cada em 3-5 anos)</li>
+<li><strong>Base recorrente massiva:</strong> 60-70% da receita em contratos longo prazo</li>
+<li><strong>Estrutura empresarial:</strong> 60-100+ colaboradores, múltiplas lideranças</li>
+</ul>
+
+<p><strong>💰 TOP 5 PROJETOS TRANSFORMADORES (Seção B)</strong></p>
+
+<p>1. <strong>Retrofit de Grandes Infraestruturas</strong> (R$ 80k-500k) - Shopping centers, hospitais, data centers<br>
+2. <strong>Contratos Corporativos de Longo Prazo</strong> (R$ 2MM-10MM em 3-5 anos) - Redes de 50-200 unidades<br>
+3. <strong>Vertical Áreas Classificadas</strong> (R$ 80k-200k/mês) - Domínio de nicho premium nacional<br>
+4. <strong>Integração SPDA + Solar</strong> (R$ 250k-400k/mês) - Canal B2B escalável com 10-15 integradores<br>
+5. <strong>Pontos de Recarga VE</strong> (R$ 150k-500k por projeto) - Infraestrutura completa do futuro</p>
+
+<p><strong>🔄 IMPÉRIO RECORRENTE (META: 60-70% receita)</strong></p>
+
+<p><strong>Estrutura em 4 Níveis:</strong></p>
+<ul>
+<li><strong>Diamond:</strong> Mega-corporações (R$ 30k-100k/mês) | Meta: 5-10 contratos</li>
+<li><strong>Platinum:</strong> Grandes contas (R$ 5k-20k/mês) | Meta: 15-25 contratos</li>
+<li><strong>Gold:</strong> Médias empresas (R$ 1,5k-5k/mês) | Meta: 30-50 contratos</li>
+<li><strong>Silver:</strong> Pequenas (R$ 600-1,5k/mês) | Meta: 30-60 contratos</li>
+</ul>
+
+<p><strong>Matemática da Base (Cenário 36 meses):</strong></p>
+<ul>
+<li>Diamond: 8 × R$ 55k = R$ 440k/mês</li>
+<li>Platinum: 20 × R$ 10k = R$ 200k/mês</li>
+<li>Gold: 40 × R$ 3k = R$ 120k/mês</li>
+<li>Silver: 50 × R$ 900 = R$ 45k/mês</li>
+<li><strong>TOTAL MRR: R$ 805k/mês | ARR: R$ 9,66MM/ano</strong></li>
+</ul>
+
+<p><strong>📊 PROJEÇÃO 36 MESES</strong></p>
+<ul>
+<li><strong>Ano 1:</strong> R$ 400k-600k/mês | MRR: R$ 180k-300k</li>
+<li><strong>Ano 2:</strong> R$ 600k-900k/mês | MRR: R$ 350k-550k</li>
+<li><strong>Ano 3:</strong> R$ 900k-1,3MM/mês | MRR: R$ 600k-900k</li>
+<li><strong>Equipe final:</strong> 75-110 pessoas</li>
+<li><strong>Valuation: R$ 25MM-40MM</strong></li>
+</ul>
+
+<p><strong>🚀 OPÇÕES ESTRATÉGICAS (Ano 3):</strong></p>
+<ul>
+<li><strong>Opção A:</strong> IPO (levantar R$ 15MM-25MM)</li>
+<li><strong>Opção B:</strong> Venda Estratégica (R$ 25MM-40MM)</li>
+<li><strong>Opção C:</strong> Private Equity (vender 30-50%)</li>
+<li><strong>Opção D:</strong> Continuar independente (expansão nacional)</li>
+<li><strong>Opção E:</strong> Sucessão profissional (você vira chairman)</li>
+</ul>
+
+<p><strong>Você não está construindo uma empresa. Está construindo um IMPÉRIO no setor.</strong></p>`,
+            secaoA: ["diagnostico_2026", "laudo_pos_evento", "auditoria_dps", "termografia", "sondagem", "as_built", "due_diligence", "inspecao_nr10", "metrologia"],
+            secaoB: ["projeto_spda", "retrofit_anel", "spda_area_ex", "integracao_spda_fv", "health_check", "teste_gerador", "pontos_recarga_ve", "qee", "projeto_aterramento", "dps_energia", "dps_sinal", "upgrade_descidas"],
+            secaoC: ["pim", "inspecao_ex", "suporte_consultoria", "contrato_spda_termo", "plano_fv_spda", "manutencao_dps", "repositorio", "metrologia"]
+        };
+
+        // Adicionar fluxos aos perfis que faltam
+        DADOS_PERSONALIZACAO.clt_expandir.fluxos = ["condominio", "industria", "solar"];
+        DADOS_PERSONALIZACAO.clt_conhecimento.fluxos = ["condominio", "solar"];
+        DADOS_PERSONALIZACAO.empresario_comecando.fluxos = ["condominio"];
+        DADOS_PERSONALIZACAO.empresario_conhecimento.fluxos = ["condominio", "solar"];
+        DADOS_PERSONALIZACAO.empresario_expandir.fluxos = ["condominio", "industria", "solar"];
+
+        // ========================================
+        // MAPEAMENTO DE IDs DOS SERVIÇOS
+        // ========================================
+        const SERVICOS_IDS = {
+            // Seção A
+            diagnostico_2026: 0,
+            laudo_pos_evento: 1,
+            termografia: 2,
+            inspecao_nr10: 3,
+            auditoria_dps: 4,
+            sondagem: 5,
+            as_built: 6,
+            due_diligence: 7,
+            metrologia: 8,
+            
+            // Seção B
+            projeto_spda: 0,
+            projeto_aterramento: 1,
+            dps_energia: 2,
+            dps_sinal: 3,
+            retrofit_anel: 4,
+            upgrade_descidas: 5,
+            integracao_spda_fv: 6,
+            spda_area_ex: 7,
+            health_check: 8,
+            teste_gerador: 9,
+            pontos_recarga_ve: 10,
+            qee: 11,
+            
+            // Seção C
+            pim: 0,
+            contrato_spda_termo: 1,
+            repositorio: 2,
+            metrologia_c: 3,
+            manutencao_dps: 4,
+            plano_fv_spda: 5,
+            inspecao_ex: 6,
+            suporte_consultoria: 7
+        };
+
+        // ========================================
+        // PROCESSAR FORMULÁRIO
+        // ========================================
+        formPersonalizacao.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nome = document.getElementById('inputNome').value;
+            const empresa = document.getElementById('inputEmpresa').value;
+            const perfil = document.querySelector('input[name="perfil"]:checked').value;
+            const status = document.querySelector('input[name="status"]:checked').value;
+            
+            const chave = `${perfil}_${status}`;
+            const dados = DADOS_PERSONALIZACAO[chave];
+            
+            if (!dados) {
+                alert('Erro ao processar dados. Tente novamente.');
+                return;
+            }
+            
+            // Fechar modal
+            modal.classList.remove('active');
+            
+            // Mostrar loading popup
+            loadingPopup.classList.add('active');
+            
+            // Após 5 segundos, aplicar personalização
+            setTimeout(() => {
+                // Fechar loading
+                loadingPopup.classList.remove('active');
+                
+                // Aplicar personalização
+                aplicarPersonalizacao(nome, empresa, dados);
+                
+                // Scroll suave para mensagem
+                setTimeout(() => {
+                    document.getElementById('mensagemPersonalizada').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 300);
+            }, 5000);
+        });
+
+        // ========================================
+        // APLICAR PERSONALIZAÇÃO
+        // ========================================
+        function aplicarPersonalizacao(nome, empresa, dados) {
+            // Preparar texto da empresa
+            const empresaTexto = empresa ? ` da <strong>${empresa}</strong>` : '';
+            
+            // Substituir placeholders na mensagem
+            let mensagemFinal = dados.mensagem
+                .replace(/{nome}/g, nome)
+                .replace(/{empresa_texto}/g, empresaTexto);
+            
+            // Atualizar título e mensagem
+            document.getElementById('tituloMensagem').textContent = dados.titulo;
+            document.getElementById('conteudoMensagem').innerHTML = mensagemFinal;
+            document.getElementById('mensagemPersonalizada').classList.add('active');
+            
+            // Filtrar serviços das seções
+            filtrarSecao('entrada', dados.secaoA);
+            filtrarSecao('upsell', dados.secaoB);
+            filtrarSecao('recorrencia', dados.secaoC);
+            
+            // Filtrar fluxos recomendados
+            if (dados.fluxos) {
+                filtrarFluxos(dados.fluxos);
+            }
+        }
+
+        function filtrarFluxos(fluxosRecomendados) {
+            const todosFluxos = document.querySelectorAll('.fluxo-item');
+            
+            todosFluxos.forEach(fluxo => {
+                const fluxoId = fluxo.getAttribute('data-fluxo');
+                
+                if (fluxosRecomendados.includes(fluxoId)) {
+                    // Fluxo recomendado
+                    fluxo.classList.add('recommended');
+                    fluxo.classList.remove('not-recommended');
+                    
+                    // Adicionar badge se não existir
+                    if (!fluxo.querySelector('.recommended-badge')) {
+                        const badge = document.createElement('div');
+                        badge.className = 'recommended-badge';
+                        badge.textContent = '⭐ FLUXO RECOMENDADO';
+                        fluxo.insertBefore(badge, fluxo.firstChild);
+                    }
+                } else {
+                    // Fluxo não recomendado
+                    fluxo.classList.add('not-recommended');
+                    fluxo.classList.remove('recommended');
+                    
+                    // Remover badge se existir
+                    const badge = fluxo.querySelector('.recommended-badge');
+                    if (badge) badge.remove();
+                }
+            });
+        }
+
+        function filtrarSecao(secaoNome, servicosRecomendados) {
+            const secoes = {
+                entrada: document.querySelectorAll('#entrada .service-card'),
+                upsell: document.querySelectorAll('#upsell .pacote-card'),
+                recorrencia: document.querySelectorAll('#recorrencia .service-card')
+            };
+            
+            const cards = secoes[secaoNome];
+            
+            // Mapear serviços recomendados por seção
+            const mapasIds = {
+                entrada: {
+                    'diagnostico_2026': 0,
+                    'laudo_pos_evento': 1,
+                    'termografia': 2,
+                    'inspecao_nr10': 3,
+                    'auditoria_dps': 4,
+                    'sondagem': 5,
+                    'as_built': 6,
+                    'due_diligence': 7
+                },
+                upsell: {
+                    'projeto_spda': 0,
+                    'projeto_aterramento': 1,
+                    'dps_energia': 2,
+                    'dps_sinal': 3,
+                    'retrofit_anel': 4,
+                    'upgrade_descidas': 5,
+                    'integracao_spda_fv': 6,
+                    'spda_area_ex': 7,
+                    'health_check': 8,
+                    'teste_gerador': 9,
+                    'pontos_recarga_ve': 10,
+                    'qee': 11
+                },
+                recorrencia: {
+                    'pim': 0,
+                    'contrato_spda_termo': 1,
+                    'repositorio': 2,
+                    'metrologia': 3,
+                    'manutencao_dps': 4,
+                    'plano_fv_spda': 5,
+                    'inspecao_ex': 6,
+                    'suporte_consultoria': 7
+                }
+            };
+            
+            const mapaAtual = mapasIds[secaoNome];
+            
+            // Criar set de indices recomendados
+            const indicesRecomendados = new Set();
+            servicosRecomendados.forEach(servicoId => {
+                if (mapaAtual[servicoId] !== undefined) {
+                    indicesRecomendados.add(mapaAtual[servicoId]);
+                }
+            });
+            
+            cards.forEach((card, index) => {
+                if (indicesRecomendados.has(index)) {
+                    // Serviço recomendado
+                    card.classList.add('recommended');
+                    card.classList.remove('not-recommended');
+                    
+                    // Adicionar badge se não existir
+                    if (!card.querySelector('.recommended-badge')) {
+                        const badge = document.createElement('div');
+                        badge.className = 'recommended-badge';
+                        badge.textContent = '⭐ RECOMENDADO PARA SEU PERFIL';
+                        card.insertBefore(badge, card.firstChild);
+                    }
+                } else {
+                    // Serviço não recomendado
+                    card.classList.add('not-recommended');
+                    card.classList.remove('recommended');
+                    
+                    // Remover badge se existir
+                    const badge = card.querySelector('.recommended-badge');
+                    if (badge) badge.remove();
+                }
+            });
+        }
+
+        // Reset
+        btnReset.addEventListener('click', () => {
+            document.getElementById('mensagemPersonalizada').classList.remove('active');
+            
+            // Limpar todos os cards
+            document.querySelectorAll('.service-card, .pacote-card, .fluxo-item').forEach(card => {
+                card.classList.remove('recommended', 'not-recommended');
+                const badge = card.querySelector('.recommended-badge');
+                if (badge) badge.remove();
+            });
+            
+            formPersonalizacao.reset();
+            document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+            
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Imprimir / Salvar PDF
+        const btnPrint = document.getElementById('btnPrint');
+        btnPrint.addEventListener('click', () => {
+            // Preparar página para impressão
+            document.body.classList.add('printing');
+            
+            // Garantir que todos os cards estejam visíveis
+            document.querySelectorAll('.service-card, .pacote-card, .fluxo-item').forEach(card => {
+                card.style.opacity = '1';
+                card.style.transform = 'none';
+            });
+            
+            // Abrir diálogo de impressão
+            window.print();
+            
+            // Remover classe após impressão
+            setTimeout(() => {
+                document.body.classList.remove('printing');
+            }, 1000);
+        });
+
+        // ========================================
+        // SMOOTH SCROLL E ANIMAÇÕES
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .etapa-card, .pacote-card, .fluxo-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
